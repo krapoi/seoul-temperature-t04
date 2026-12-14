@@ -53,3 +53,20 @@ export function change(daily) {
   const signed = Number((latest.normalized_value - prior.normalized_value).toFixed(9));
   return { signed, unit: latest.unit, prior, latest };
 }
+ 
+export function temperatureView(daily) {
+  const sorted = [...daily].sort((a,b) => a.record_date.localeCompare(b.record_date));
+  if (sorted.length < 2) return {delta:'—', message:'비교할 데이터 부족'};
+  const [prior, latest] = sorted.slice(-2);
+  if (![prior,latest].every(row => Number.isFinite(row.normalized_value))) {
+    return {delta:'—', message:'잘못된 기온 데이터'};
+  }
+  if (prior.unit !== latest.unit) return {delta:'—', message:'단위 불일치'};
+  if (prior.record_date === latest.record_date) {
+    return {delta:'—', message:'서로 다른 날짜의 기록이 필요합니다.'};
+  }
+  const {signed} = change(sorted);
+  const direction = signed > 0 ? '상승' : signed < 0 ? '하락' : '변화 없음';
+  const delta = (signed > 0 ? '+' : '') + signed + latest.unit;
+  return {delta, message:direction};
+}

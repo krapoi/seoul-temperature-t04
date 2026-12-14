@@ -1,4 +1,4 @@
-import {change,messages,runFixture,status} from './core.mjs';
+import {temperatureView,change,messages,runFixture,status} from './core.mjs';
 
 const names = {
   'normal-d1-a':'첫날 조회 A', 'normal-d1-b':'첫날 조회 B', 'normal-d2':'다음 날 조회',
@@ -76,6 +76,11 @@ function render() {
   el('formula').textContent = comparison
     ? comparison.latest.record_date+' − '+comparison.prior.record_date+' · '+comparison.latest.normalized_value+' − ('+comparison.prior.normalized_value+')'
     : '서로 다른 날짜의 기록 2건이 필요합니다.';
+  if (!synthetic) {
+    const view = temperatureView(state.daily);
+    el('delta').textContent = view.delta;
+    el('formula').textContent = view.message;
+  }
   el('count').textContent = state.daily.length+'건';
   el('rows').replaceChildren();
   if (!state.daily.length) append(append(el('rows'),'tr',''),'td','저장된 기록이 없습니다.').colSpan = 5;

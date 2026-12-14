@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>서울 기온 모니터</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="brand"><span aria-hidden="true">◉</span> 기온 기록실</div><span class="clock">Asia/Seoul · KST</span></div></header>
+<main class="wrap">
+  <h1>서울 기온 모니터</h1>
+  <p class="intro">Open-Meteo 기상 모델의 지상 2m 기온과 일별 변화를 확인합니다.</p>
+  <nav aria-label="데이터 모드"><button id="live" aria-pressed="true">실제 데이터</button><button id="demo" aria-pressed="false">합성 실패 재현</button></nav>
+  <section id="controls" aria-label="조회 및 재생"></section>
+  <div class="grid">
+    <section class="card main-card" aria-labelledby="reading-title">
+      <h2 id="reading-title">마지막 정상값</h2>
+      <p class="value" id="value">—</p>
+      <p id="status" class="status" role="status">불러오는 중</p>
+      <p id="action"></p>
+      <dl id="metadata"></dl>
+    </section>
+    <section class="card compare" aria-labelledby="compare-title">
+      <h2 id="compare-title">전일 대비 변화</h2>
+      <p class="value" id="delta">—</p>
+      <p id="formula">서로 다른 날짜의 기록 2건이 필요합니다.</p>
+    </section>
+  </div>
+  <section class="card history" aria-labelledby="history-title">
+    <div class="heading"><h2 id="history-title">일별 기록</h2><span id="count"></span></div>
+    <div class="scroll"><table><thead><tr><th scope="col">KST 날짜</th><th scope="col">저장값</th><th scope="col">출처</th><th scope="col">출처 시각</th><th scope="col">조회 시각</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <details id="proof"><summary>원자료와 일별 저장값 확인</summary><pre id="raw"></pre></details>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "daily": [
+    {
+      "signal_id": "seoul-temperature-2m",
+      "normalized_value": 5.2,
+      "unit": "°C",
+      "source_name": "Open-Meteo",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=37.5665&longitude=126.978&current=temperature_2m&timezone=GMT&timeformat=unixtime",
+      "source_time": "2026-12-14T00:30:00.000Z",
+      "fetched_at": "2026-12-14T00:39:54.311Z",
+      "record_timezone": "Asia/Seoul",
+      "record_date": "2026-12-14"
+    }
+  ],
+  "raw": [
+    {
+      "current": {
+        "time": 1797208200,
+        "interval": 900,
+        "temperature_2m": 5.2
+      },
+      "current_units": {
+        "time": "unixtime",
+        "interval": "seconds",
+        "temperature_2m": "°C"
+      }
+    }
+  ],
+  "status": {
+    "freshness": "fresh",
+    "error_code": "none",
+    "retryAfter": null
+  }
+}

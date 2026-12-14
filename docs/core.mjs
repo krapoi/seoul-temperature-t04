@@ -61,12 +61,15 @@ export function temperatureView(daily) {
   if (![prior,latest].every(row => Number.isFinite(row.normalized_value))) {
     return {delta:'—', message:'잘못된 기온 데이터'};
   }
-  if (prior.unit !== latest.unit) return {delta:'—', message:'단위 불일치'};
+  if (prior.unit !== '°C' || latest.unit !== '°C') {
+    return {delta:'—', message:'단위 불일치'};
+  }
   if (prior.record_date === latest.record_date) {
     return {delta:'—', message:'서로 다른 날짜의 기록이 필요합니다.'};
   }
   const {signed} = change(sorted);
   const direction = signed > 0 ? '상승' : signed < 0 ? '하락' : '변화 없음';
   const delta = (signed > 0 ? '+' : '') + signed + latest.unit;
-  return {delta, message:direction};
+  const severity = Math.abs(signed) >= 5 ? '급격한 기온 변화 경고' : '정상 범위';
+  return {delta, message:direction+' · '+severity};
 }

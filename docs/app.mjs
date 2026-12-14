@@ -71,15 +71,14 @@ function render() {
     const dd = append(meta,'dd',value ?? '—');
     if (label === '출처' && reading) { dd.replaceChildren(); sourceLink(dd,reading,synthetic); }
   }
-  const comparison = change(state.daily);
-  el('delta').textContent = comparison ? (comparison.signed>0?'+':'')+comparison.signed+' '+comparison.unit : '—';
-  el('formula').textContent = comparison
-    ? comparison.latest.record_date+' − '+comparison.prior.record_date+' · '+comparison.latest.normalized_value+' − ('+comparison.prior.normalized_value+')'
-    : '서로 다른 날짜의 기록 2건이 필요합니다.';
-  if (!synthetic) {
-    const view = temperatureView(state.daily);
-    el('delta').textContent = view.delta;
-    el('formula').textContent = view.message;
+  const view = temperatureView(state.daily);
+  el('delta').textContent = view.delta;
+  el('formula').textContent = view.message;
+  if (synthetic && view.delta !== '—') {
+    const {signed,unit,prior,latest} = change(state.daily);
+    el('delta').textContent = (signed>0?'+':'')+signed+' '+unit;
+    el('formula').textContent += ' · '+latest.record_date+' − '+prior.record_date+
+      ' · '+latest.normalized_value+' − ('+prior.normalized_value+')';
   }
   el('count').textContent = state.daily.length+'건';
   el('rows').replaceChildren();
